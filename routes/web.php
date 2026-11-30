@@ -51,4 +51,19 @@ Route::middleware(['auth', 'role:Admin|Surveyor'])->group(function () {
         '/admin/lap_harian/actfoto/{id}',
         [DashboardController::class, 'actfoto']
     )->name('actfoto');
+
+
+    Route::post('/simpan-alat', [DashboardController::class, 'simpanAlat'])
+        ->name('lap-harian.simpan-alat');
+
+    Route::get(
+        '/lap-harian/data-alat',
+        [DashboardController::class, 'dataAlat']
+    )->name('lap-harian.data-alat');
+
+    Route::post('/simpan-material', [DashboardController::class, 'simpanMaterial'])
+        ->name('lap-harian.simpan-material');
+
+    // Route::post('/lap-harian/upload-foto', [DashboardController::class, 'uploadFoto'])
+    //     ->name('lap-harian.upload-foto');
 });

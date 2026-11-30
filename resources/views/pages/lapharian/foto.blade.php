@@ -42,11 +42,73 @@
 
                     <div class="lap_harian-info">
 
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <i class="bi bi-building text-primary"></i>
-                            <small class="text-muted fw-semibold">
-                                INFORMASI lap_harian
-                            </small>
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-building text-primary"></i>
+                                <small class="text-muted fw-semibold">
+                                    INFORMASI LAPORAN
+                                </small>
+                            </div>
+
+                            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#modalUploadFoto">
+                                <i class="bi bi-cloud-arrow-up-fill me-1 "></i>
+                                Upload Foto
+                            </button>
+                            {{-- modal --}}
+                            <div class="modal fade" id="modalUploadFoto" tabindex="-1"
+                                aria-labelledby="modalUploadFotoLabel" aria-hidden="true">
+
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalUploadFotoLabel">
+                                                <i class="bi bi-camera-fill text-primary me-2"></i>
+                                                Upload Foto Dokumentasi
+                                            </h5>
+
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+
+                                            <form id="formUploadFoto" enctype="multipart/form-data">
+                                                @csrf
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Pilih Foto</label>
+
+                                                    <input type="file" name="foto[]" id="foto" class="form-control"
+                                                        accept="image/*" multiple required>
+
+                                                    <small class="text-muted">
+                                                        Format JPG, JPEG, PNG. Bisa memilih beberapa foto.
+                                                    </small>
+                                                </div>
+
+                                                <div id="previewFoto" class="row g-2 mt-2">
+                                                </div>
+
+                                            </form>
+
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                                                Batal
+                                            </button>
+
+                                            <button type="button" class="btn btn-primary" onclick="uploadFoto()">
+                                                <i class="bi bi-cloud-arrow-up me-1"></i>
+                                                Simpan Foto
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <h5>{{ $lap_harian->nama ?? '' }}</h5>
@@ -1040,5 +1102,98 @@
             });
 
         });
+
+        $('#foto').on('change', function() {
+
+            let files = this.files;
+            let preview = $('#previewFoto');
+
+            preview.html('');
+
+            Array.from(files).forEach(function(file) {
+
+                let reader = new FileReader();
+
+                reader.onload = function(e) {
+
+                    preview.append(`
+                <div class="col-4">
+                    <img src="${e.target.result}"
+                        class="img-fluid rounded border"
+                        style="height:100px; width:100%; object-fit:cover;">
+                </div>
+            `);
+
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+        });
+
+        function uploadFoto() {
+
+            let form = document.getElementById('formUploadFoto');
+            let formData = new FormData(form);
+
+            // Validasi file
+            let files = $('#foto')[0].files;
+
+            if (files.length === 0) {
+                Swal.fire('Peringatan', 'Silakan pilih foto terlebih dahulu!', 'warning');
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('dokumentasi.upload') }}",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+
+                beforeSend: function() {
+                    $('#btnUploadFoto').prop('disabled', true).html(
+                        '<span class="spinner-border spinner-border-sm me-1"></span> Mengupload...'
+                    );
+                },
+
+                success: function(response) {
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: response.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+
+                    // Reset form upload
+                    $('#formUploadFoto')[0].reset();
+                    $('#previewFoto').html('');
+
+                    // Tutup modal
+                    $('#modalUploadFoto').modal('hide');
+
+                },
+
+                error: function(xhr) {
+
+                    let message = xhr.responseJSON?.message || 'Gagal mengupload foto!';
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal!',
+                        text: message
+                    });
+
+                },
+
+                complete: function() {
+                    $('#btnUploadFoto').prop('disabled', false).html(
+                        '<i class="bi bi-cloud-arrow-up me-1"></i> Simpan Foto'
+                    );
+                }
+            });
+        }
     </script>
 @endsection

@@ -889,4 +889,45 @@ class DashboardController extends Controller
             ['lap_harian_id' => $lapHarianId]
         ));
     }
+
+    public function simpanAlat(Request $request)
+    {
+        $request->validate([
+            'nama_alat' => 'required|string|max:255',
+        ]);
+
+        $alat = Alat::create([
+            'nama' => $request->nama_alat,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data alat berhasil ditambahkan!',
+            'id' => $alat->id,
+            'nama' => $alat->nama,
+        ]);
+    }
+    public function simpanMaterial(Request $request)
+    {
+        $request->validate([
+            'nama_material' => 'required|string|max:255',
+        ]);
+
+        $material = Material::create([
+            'nama' => $request->nama_material,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data material berhasil ditambahkan!',
+            'id' => $material->id,
+            'nama' => $material->nama,
+        ]);
+    }
+    public function dataAlat()
+    {
+        $alat = Alat::orderBy('nama', 'asc')->get();
+
+        return response()->json($alat);
+    }
 }

@@ -41,7 +41,46 @@
                                                 <input type="number" name="jumlah_man_power" class="form-control">
                                             </div>
                                         </div>
+                                        <div class="col-md-3">
+                                            <div class="row align-items-end">
+                                                <div class="col-8">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Tambah Alat</label>
+                                                        <input type="text" name="nama_alat" id="nama_alat"
+                                                            class="form-control" placeholder="Masukkan nama alat">
+                                                    </div>
+                                                </div>
 
+                                                <div class="col-4">
+                                                    <div class="mb-3">
+                                                        <button type="button" class="btn btn-primary w-100"
+                                                            onclick="simpanAlat()">
+                                                            <i class="bi bi-floppy-fill"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="row align-items-end">
+                                                <div class="col-8">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Tambah Material</label>
+                                                        <input type="text" name="nama_material" id="nama_material"
+                                                            class="form-control" placeholder="Masukkan nama material">
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <div class="mb-3">
+                                                        <button type="button" class="btn btn-primary w-100"
+                                                            onclick="simpanMaterial()">
+                                                            <i class="bi bi-floppy-fill"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
 
@@ -111,8 +150,8 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label for="" class="form-label">Sore</label>
-                                                <select id="cuaca_sore" name="cuaca_sore" class="form-select select2-sore"
-                                                    required>
+                                                <select id="cuaca_sore" name="cuaca_sore"
+                                                    class="form-select select2-sore" required>
                                                     <option value=""></option>
                                                     <option value="1">Cerah</option>
                                                     <option value="2">Hujan</option>
@@ -166,6 +205,98 @@
             </div>
         </div>
     </div>
+    <script>
+        function simpanAlat() {
+            $.ajax({
+                url: "{{ route('lap-harian.simpan-alat') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    nama_alat: $('#nama_alat').val()
+                },
+                success: function(response) {
+
+                    // Masukkan data baru ke variabel
+                    AlatWorkData.push({
+                        id: response.id,
+                        nama: response.nama
+                    });
+
+                    // Tambahkan opsi ke semua dropdown alat
+                    $('.select-alat').each(function() {
+                        let option = new Option(
+                            response.nama,
+                            response.id,
+                            false,
+                            false
+                        );
+
+                        $(this).append(option).trigger('change');
+                    });
+
+                    $('#nama_alat').val('');
+
+                    Swal.fire('Berhasil', response.message, 'success');
+                },
+                error: function(xhr) {
+                    Swal.fire('Gagal', xhr.responseJSON?.message || 'Gagal menyimpan alat', 'error');
+                }
+            });
+        }
+
+        function simpanMaterial() {
+
+            $.ajax({
+                url: "{{ route('lap-harian.simpan-material') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    nama_material: $('#nama_material').val()
+                },
+
+                success: function(response) {
+
+                    // Update array Material
+                    MaterialWorkData.push({
+                        id: response.id,
+                        nama: response.nama
+                    });
+
+                    // Update semua dropdown Material
+                    $('.select-material').each(function() {
+
+                        let option = new Option(
+                            response.nama,
+                            response.id,
+                            false,
+                            false
+                        );
+
+                        $(this).append(option).trigger('change');
+                    });
+
+                    // Kosongkan input nama material
+                    $('#nama_material').val('');
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: response.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                },
+
+                error: function(xhr) {
+                    Swal.fire(
+                        'Gagal',
+                        xhr.responseJSON?.message || 'Gagal menyimpan material',
+                        'error'
+                    );
+                }
+            });
+        }
+    </script>
 
     <script>
         // ddate
@@ -421,91 +552,93 @@
             }
         }
 
-        // alat
-        const AlatWorkData = @json($alat);
+        let AlatWorkData = @json($alat);
         const Unit = @json($unit);
 
         function addak() {
             const uniqueId = Date.now();
 
+            // Dropdown Alat
             let options = '<option value=""></option>';
 
             AlatWorkData.forEach(function(item) {
                 options += `
-                <option value="${item.id}">
-                    ${item.nama}
-                </option>
-            `;
+            <option value="${item.id}">
+                ${item.nama}
+            </option>
+        `;
             });
+
+            // Dropdown Unit
             let optionsu = '<option value=""></option>';
+
             Unit.forEach(function(itemu) {
                 optionsu += `
-                <option value="${itemu.id}">
-                    ${itemu.kode}
-                </option>
-            `;
+            <option value="${itemu.id}">
+                ${itemu.kode}
+            </option>
+        `;
             });
 
             const html = `
-            <div class="d-flex align-items-end gap-2 mb-3 w-100" id="ak-${uniqueId}">
+        <div class="d-flex align-items-end gap-2 mb-3 w-100"
+            id="ak-${uniqueId}">
 
-                <!-- Kolom Alat -->
-                <div style="flex: 2; min-width: 0;">
-                    <label class="form-label">Alat</label>
-                    <select name="alat_id[]"
-                            class="form-select select2-type"
-                            required>
-                        ${options}
-                    </select>
-                </div>
-
-                <!-- Kolom Unit -->
-                <div style="flex: 1; min-width: 0;">
-                    <label class="form-label">Unit</label>
-                    <select name="unit_id_alat[]"
-                            class="form-select select2-type"
-                            required>
-                        ${optionsu}
-                    </select>
-                </div>
-
-                <!-- Kolom Jumlah -->
-                <div style="flex: 1; min-width: 0;">
-                    <label class="form-label">Jumlah</label>
-                    <input type="number"
-                        name="jumlah_alat[]"
-                        class="form-control"
-                        placeholder="Jumlah"
-                        min="1"
-                        required>
-                </div>
-
-                <!-- Tombol Hapus -->
-                <div class="flex-shrink-0">
-                    <button type="button"
-                            class="btn btn-danger"
-                            onclick="removeAK('${uniqueId}')"
-                            title="Hapus Alat">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                            <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                        </svg>
-                    </button>
-                </div>
-
+            <!-- Kolom Alat -->
+            <div style="flex: 2; min-width: 0;">
+                <label class="form-label">Alat</label>
+                <select name="alat_id[]"
+                    class="form-select select2-type select-alat"
+                    required>
+                    ${options}
+                </select>
             </div>
-        `;
+
+            <!-- Kolom Unit -->
+            <div style="flex: 1; min-width: 0;">
+                <label class="form-label">Unit</label>
+                <select name="unit_id_alat[]"
+                    class="form-select select2-type"
+                    required>
+                    ${optionsu}
+                </select>
+            </div>
+
+            <!-- Kolom Jumlah -->
+            <div style="flex: 1; min-width: 0;">
+                <label class="form-label">Jumlah</label>
+                <input type="number"
+                    name="jumlah_alat[]"
+                    class="form-control"
+                    placeholder="Jumlah"
+                    min="1"
+                    required>
+            </div>
+
+            <!-- Tombol Hapus -->
+            <div class="flex-shrink-0">
+                <button type="button"
+                    class="btn btn-danger"
+                    onclick="removeAK('${uniqueId}')"
+                    title="Hapus Alat">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+            </div>
+
+        </div>
+    `;
 
             const container = document.getElementById('akerja-container');
+
             container.insertAdjacentHTML('beforeend', html);
 
-            // Inisialisasi Select2 pada dropdown yang baru ditambahkan
+            // Inisialisasi Select2
             $(`#ak-${uniqueId} .select2-type`).select2({
                 width: '100%',
-                placeholder: 'Cari Type Work...',
+                placeholder: 'Pilih data...',
                 allowClear: true,
                 minimumResultsForSearch: 0
             });
-
         }
 
         function removeAK(id) {
@@ -518,90 +651,93 @@
         }
 
         // material
-        const MaterialWorkData = @json($material);
+        let MaterialWorkData = @json($material);
         // const Unit = @json($unit);
 
         function addmk() {
             const uniqueId = Date.now();
 
+            // Dropdown Material
             let options = '<option value=""></option>';
 
             MaterialWorkData.forEach(function(item) {
                 options += `
-                <option value="${item.id}">
-                    ${item.nama}
-                </option>
-            `;
+            <option value="${item.id}">
+                ${item.nama}
+            </option>
+        `;
             });
+
+            // Dropdown Unit
             let optionsu = '<option value=""></option>';
+
             Unit.forEach(function(itemu) {
                 optionsu += `
-                <option value="${itemu.id}">
-                    ${itemu.kode}
-                </option>
-            `;
+            <option value="${itemu.id}">
+                ${itemu.kode}
+            </option>
+        `;
             });
 
             const html = `
-            <div class="d-flex align-items-end gap-2 mb-3 w-100" id="mk-${uniqueId}">
+        <div class="d-flex align-items-end gap-2 mb-3 w-100"
+            id="mk-${uniqueId}">
 
-                <!-- Kolom Alat -->
-                <div style="flex: 2; min-width: 0;">
-                    <label class="form-label">Material</label>
-                    <select name="material_id[]"
-                            class="form-select select2-type"
-                            required>
-                        ${options}
-                    </select>
-                </div>
-
-                <!-- Kolom Unit -->
-                <div style="flex: 1; min-width: 0;">
-                    <label class="form-label">Unit</label>
-                    <select name="unit_id_material[]"
-                            class="form-select select2-type"
-                            required>
-                        ${optionsu}
-                    </select>
-                </div>
-
-                <!-- Kolom Jumlah -->
-                <div style="flex: 1; min-width: 0;">
-                    <label class="form-label">Jumlah</label>
-                    <input type="number"
-                        name="jumlah_material[]"
-                        class="form-control"
-                        placeholder="Jumlah"
-                        min="1"
-                        required>
-                </div>
-
-                <!-- Tombol Hapus -->
-                <div class="flex-shrink-0">
-                    <button type="button"
-                            class="btn btn-danger"
-                            onclick="removeMK('${uniqueId}')"
-                            title="Hapus Alat">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
-                            <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
-                        </svg>
-                    </button>
-                </div>
-
+            <!-- Kolom Material -->
+            <div style="flex: 2; min-width: 0;">
+                <label class="form-label">Material</label>
+                <select name="material_id[]"
+                    class="form-select select2-type select-material"
+                    required>
+                    ${options}
+                </select>
             </div>
-        `;
+
+            <!-- Kolom Unit -->
+            <div style="flex: 1; min-width: 0;">
+                <label class="form-label">Unit</label>
+                <select name="unit_id_material[]"
+                    class="form-select select2-type"
+                    required>
+                    ${optionsu}
+                </select>
+            </div>
+
+            <!-- Kolom Jumlah -->
+            <div style="flex: 1; min-width: 0;">
+                <label class="form-label">Jumlah</label>
+                <input type="number"
+                    name="jumlah_material[]"
+                    class="form-control"
+                    placeholder="Jumlah"
+                    min="1"
+                    required>
+            </div>
+
+            <!-- Tombol Hapus -->
+            <div class="flex-shrink-0">
+                <button type="button"
+                    class="btn btn-danger"
+                    onclick="removeMK('${uniqueId}')"
+                    title="Hapus Material">
+                    <i class="bi bi-trash-fill"></i>
+                </button>
+            </div>
+
+        </div>
+    `;
 
             const container = document.getElementById('mkerja-container');
+
             container.insertAdjacentHTML('beforeend', html);
 
-            // Inisialisasi Select2 pada dropdown yang baru ditambahkan
+            // Inisialisasi Select2
             $(`#mk-${uniqueId} .select2-type`).select2({
                 width: '100%',
-                placeholder: 'Cari Type Work...',
+                placeholder: 'Pilih data...',
                 allowClear: true,
                 minimumResultsForSearch: 0
             });
-
         }
 
         function removeMK(id) {
