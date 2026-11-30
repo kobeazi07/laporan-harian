@@ -31,6 +31,8 @@ Route::middleware(['auth', 'role:Admin|Surveyor'])->group(function () {
         DashboardController::class,
         'upload_foto'
     ])->name('dokumentasi.upload');
+    Route::post('/lap-harian/upload-foto-mandiri', [DashboardController::class, 'uploadFotoMandiri'])
+        ->name('lap-harian.uploadfotomandiri');
     Route::delete(
         '/dokumentasi/{dokumentasi}',
         [DashboardController::class, 'hapus_foto']

@@ -79,11 +79,12 @@
 
                                                 <div class="mb-3">
                                                     <label class="form-label">Pilih Foto</label>
-
+                                                    <input type="hidden" name="lap_harian_idmnd"
+                                                        value="{{ $lap_harian->id }}">
                                                     <input type="file" name="foto[]" id="foto" class="form-control"
                                                         accept="image/*" multiple required>
 
-                                                    <small class="text-muted">
+                                                    <small class="text-muphpted">
                                                         Format JPG, JPEG, PNG. Bisa memilih beberapa foto.
                                                     </small>
                                                 </div>
@@ -1145,7 +1146,7 @@
             }
 
             $.ajax({
-                url: "{{ route('dokumentasi.upload') }}",
+                url: "{{ route('lap-harian.uploadfotomandiri') }}",
                 type: "POST",
                 data: formData,
                 processData: false,
@@ -1170,9 +1171,11 @@
                     // Reset form upload
                     $('#formUploadFoto')[0].reset();
                     $('#previewFoto').html('');
-
                     // Tutup modal
                     $('#modalUploadFoto').modal('hide');
+
+                    // Reload halaman
+                    window.location.reload();
 
                 },
 

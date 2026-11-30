@@ -539,7 +539,105 @@ class DashboardController extends Controller
             ], 500);
         }
     }
+    // form upload foto
+    public function uploadFotoMandiri(Request $request)
+    {
+        $request->validate([
 
+            'foto' => 'required|array',
+            'foto.*' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
+        ]);
+
+        $uploadedFiles = [];
+
+        $destination = public_path('inputan/dokumentasi/');
+
+        // Buat folder jika belum tersedia
+        if (!file_exists($destination)) {
+            mkdir($destination, 0755, true);
+        }
+
+        // Inisialisasi Intervention Image
+        $manager = new ImageManager(new Driver());
+
+        DB::beginTransaction();
+
+        try {
+
+            foreach ($request->file('foto') as $file) {
+
+                // Ambil nama asli foto
+                $originalName = pathinfo(
+                    $file->getClientOriginalName(),
+                    PATHINFO_FILENAME
+                );
+
+                // Bersihkan nama file
+                $originalName = preg_replace(
+                    '/[^A-Za-z0-9_-]/',
+                    '-',
+                    $originalName
+                );
+
+                // Buat nama file unik
+                $thumbnailName = uniqid() . '_foto_' . $originalName . '.webp';
+
+                // Decode gambar
+                $image = $manager->decode($file->getPathname());
+
+                // Resize maksimal 1920 x 1920 px
+                $image->scaleDown(
+                    width: 1920,
+                    height: 1920
+                );
+
+                // Konversi ke WebP kualitas 80
+                $encoded = $image->encode(
+                    new WebpEncoder(quality: 80)
+                );
+
+                // Simpan gambar WebP
+                $encoded->save($destination . $thumbnailName);
+
+                // Path relatif
+                $thumbnailPath = 'inputan/dokumentasi/' . $thumbnailName;
+
+                // Simpan ke database
+                $dokumentasi = Dokumentasi::create([
+                    'lap_harian_id' => $request->lap_harian_idmnd,
+                    'foto' => $thumbnailPath,
+                ]);
+
+                $uploadedFiles[] = $dokumentasi;
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Foto dokumentasi berhasil diupload!',
+                'data' => $uploadedFiles,
+            ]);
+        } catch (\Throwable $e) {
+
+            DB::rollBack();
+
+            // Hapus file yang sudah terlanjur tersimpan jika database gagal
+            foreach ($uploadedFiles as $item) {
+                $path = public_path($item->foto);
+
+                if (file_exists($path)) {
+                    unlink($path);
+                }
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengupload foto dokumentasi.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
     public function hapus_foto(Dokumentasi $dokumentasi)
     {
         DB::beginTransaction();
