@@ -3,9 +3,10 @@
        PENGATURAN KERTAS
     ========================================= */
 
+
     @page {
         size: A4 portrait;
-        margin: 5mm 12mm 5mm 12mm;
+        margin: 35mm 12mm 5mm 12mm;
     }
 
     * {
@@ -25,7 +26,77 @@
         gfu color: #222;
     }
 
+    /*
+    .page {
+        page-break-before: always;
+        break-before: page;
+    } */
 
+
+
+    /* .page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+} */
+
+    /* TABEL UTAMA LAPORAN */
+    .page-info-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    /* HEADER DIULANG OLEH DOMPDF */
+
+
+    /* KONTEN TABEL */
+    /* .page-info-table tbody {
+        display: table-row-group;
+    } */
+
+    .page-info-table td {
+        vertical-align: top;
+    }
+
+    /* HEADER TIDAK MENGGUNAKAN FIXED */
+    .page-info-table .pdf-header {
+        position: static !important;
+        width: auto !important;
+    }
+
+    /* HAPUS JARAK TOP LAMA KARENA HEADER SEKARANG DI DALAM THEAD */
+    .page-info-table .pdf-content {
+        margin-top: 0 !important;
+    }
+
+    /* BARIS KECIL DIJAGA AGAR TIDAK TERPOTONG */
+    .page-info-table tbody tr {
+        page-break-inside: avoid;
+    }
+
+    /* TANDA TANGAN TETAP MENYATU */
+    .page-break-avoid,
+    .signature {
+        page-break-inside: avoid;
+    }
+
+    /* HEADER BERULANG */
+    .pdf-header {
+        position: fixed;
+        top: 2mm;
+        left: 0;
+        right: 0;
+        width: 97%;
+        margin-bottom: -10px;
+    }
+
+    /* KONTEN UTAMA */
+    .pdf-content {
+        width: 100%;
+        /* margin-top: 140px; */
+        padding: 0;
+    }
 
     table {
         width: 100%;
@@ -121,9 +192,10 @@
         table-layout: fixed;
     }
 
+
     .work-table td {
         min-height: 15px;
-        padding: 2px 4px;
+        padding: 1px 1px;
         border-top: none;
         border-bottom: none;
     }
@@ -249,7 +321,7 @@
 
     .panel-table td.panel-content {
         height: 85px;
-        padding: 8px;
+        padding: 1px;
         font-size: 12px;
         vertical-align: top;
 
@@ -268,10 +340,16 @@
 
     .location-date {
         text-align: right;
-        margin-top: 20px;
+        margin-top: 1000px;
         margin-bottom: 20px;
         margin-right: 5px;
     }
+
+    .page-break-avoid {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
 
 
     /* =========================================
@@ -283,7 +361,7 @@
         margin-top: 25px;
         border-collapse: collapse;
         table-layout: fixed;
-        page-break-inside: avoid;
+        page-break-inside: avoid !important;
     }
 
     .signature td {
@@ -291,7 +369,7 @@
         text-align: center;
         width: 33.33%;
         vertical-align: top;
-        padding: 2px;
+        padding: 1px;
     }
 
     .signature .company {
@@ -336,7 +414,7 @@
     .documentation-table td {
         width: 100%;
         text-align: center;
-        padding: 8px;
+        padding: 2px;
         border: none;
     }
 

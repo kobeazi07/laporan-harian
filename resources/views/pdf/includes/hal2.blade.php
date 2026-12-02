@@ -58,11 +58,15 @@
 
         <!-- URAIAN PEKERJAAN -->
         {{-- DOKUMENTASI FOTO --}}
-        <table class="documentation-table">
+        <table class="documentation-table" style="border: 0.5px solid #777; text-align:center; ">
+
+            <h2 style="font-size: 16px; font-weight: bold; margin-top: 8px; margin-bottom: 8px;">DOKUMENTASI
+                PEKERJAAN</h2>
             @foreach ($fotoHalaman as $foto)
                 <tr>
                     <td>
-                        <img src="{{ public_path($foto->foto) }}" class="documentation-image">
+                        <img src="{{ public_path($foto->foto) }}" class="documentation-image"
+                            style="width: 90%; max-width: 100%; height: auto; margin-bottom: 4px;">
                     </td>
                 </tr>
             @endforeach

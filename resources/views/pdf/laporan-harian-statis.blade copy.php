@@ -11,326 +11,416 @@
 
 <body>
 
-    <div class="page">
+    @php
+    $cuacaOptions = [
+    1 => 'Cerah',
+    2 => 'Hujan',
+    3 => 'Gerimis',
+    ];
+    @endphp
 
-        <!-- HEADER PERUSAHAAN -->
-        <table class="company-header">
-            <tr>
-                <th>
-                    PEMBERI TUGAS
-                    <strong>PT. Mandara Prima Nusantara</strong>
-                </th>
+    <div class="page-info">
 
-                <th>
-                    KONSULTAN PENGAWAS
-                    <strong>PT. RPNP Desain Hijau Indonesia</strong>
-                </th>
+        {{-- TABEL UTAMA: HEADER BERULANG + KONTEN --}}
+        <table class="page-info-table" style="width:100%; border-collapse:collapse; table-layout:fixed;">
 
-                <th>
-                    KONTRAKTOR PELAKSANA
-                    <strong>PT. Usaha Raya Adipuratama</strong>
-                </th>
-            </tr>
-        </table>
-
-        <!-- JUDUL -->
-        <div class="title-header">
-            <h2>LAPORAN HARIAN</h2>
-            <p>PEKERJAAN KONSTRUKSI</p>
-        </div>
-
-        <!-- INFORMASI LAPORAN -->
-        <table class="info-table">
-            <tr>
-                <td width="8%" class="info-label">TANGGAL</td>
-                <td width="38%">Kamis, 19 November 2026</td>
-
-                <td width="12%" class="info-label">MANPOWER</td>
-                <td width="17%">12 orang</td>
-
-                <td width="9%" class="info-label">CUACA</td>
-                <td width="16%">Cerah</td>
-            </tr>
-        </table>
-
-        <!-- URAIAN PEKERJAAN -->
-        <table class="work-table">
+            {{-- HEADER YANG DIULANG PADA SETIAP HALAMAN --}}
             <thead>
                 <tr>
-                    <th colspan="2" class="section-title">
-                        URAIAN PEKERJAAN / RENCANA KERJA
-                    </th>
-                </tr>
-            </thead>
+                    <td colspan="2" style="border:0; padding:0;">
 
-            <tbody>
-                <tr>
-                    <td class="number">1.</td>
-                    <td>Persiapan dan pembersihan area kerja</td>
-                </tr>
-                <tr>
-                    <td class="number">2.</td>
-                    <td>Pengukuran serta pemasangan bouwplank</td>
-                </tr>
-                <tr>
-                    <td class="number">3.</td>
-                    <td>Penimbunan area kerja</td>
-                </tr>
-                <tr>
-                    <td class="number">4.</td>
-                    <td>Pemadatan tanah dasar</td>
-                </tr>
-                <tr>
-                    <td class="number">5.</td>
-                    <td>Survey titik kontrol kontraktor</td>
-                </tr>
-                <tr>
-                    <td class="number">6.</td>
-                    <td>Mobilisasi alat berat ke lokasi</td>
-                </tr>
-                <tr>
-                    <td class="number">7.</td>
-                    <td>Mobilisasi tiang pancang</td>
-                </tr>
-                <tr>
-                    <td class="number">8.</td>
-                    <td>Lansir material batu</td>
-                </tr>
-                <tr>
-                    <td class="number">9.</td>
-                    <td>Pemeriksaan elevasi pekerjaan</td>
-                </tr>
-                <tr>
-                    <td class="number">10.</td>
-                    <td>Pembersihan akhir area pekerjaan</td>
-                </tr>
-            </tbody>
-        </table>
+                        <div class="pdf-header"
+                            style="padding-left:12px; padding-right:12px; padding-top:8px; padding-bottom:8px;">
 
-        <!-- PERALATAN DAN MATERIAL -->
-        <!-- PERALATAN DAN MATERIAL -->
+                            {{-- HEADER PERUSAHAAN --}}
+                            <table class="company-header">
+                                <tr>
+                                    <th style="font-size:11px;">
+                                        PEMBERI TUGAS
+                                        <strong>PT. Mandara Prima Nusantara</strong>
+                                    </th>
 
+                                    <th style="font-size:11px;">
+                                        KONSULTAN PENGAWAS
+                                        <strong>PT. RPNP Desain Hijau Indonesia</strong>
+                                    </th>
 
-        <!-- PERALATAN DAN MATERIAL -->
-        <table class="equipment-wrapper">
-            <tr>
-                <!-- TABEL PERALATAN -->
-                <td class="equipment-column">
-                    <table class="detail-table">
-                        <colgroup>
-                            <col width="9%">
-                            <col width="66%">
-                            <col width="25%">
-                        </colgroup>
+                                    <th style="font-size:11px;">
+                                        KONTRAKTOR PELAKSANA
+                                        <strong>PT. Usaha Raya Adipuratama</strong>
+                                    </th>
+                                </tr>
+                            </table>
 
-                        <thead>
-                            <tr>
-                                <th colspan="3">PERALATAN UTAMA</th>
-                            </tr>
-                            <tr>
-                                <th>NO</th>
-                                <th>NAMA</th>
-                                <th>JUMLAH</th>
-                            </tr>
-                        </thead>
+                            {{-- JUDUL --}}
+                            <div class="title-header" style="font-size:11px;">
+                                <h2>PEKERJAAN PENGAWASAN KONSTRUKSI</h2>
+                                <p>BANGUNAN JEMBATAN SENGKUANG DAOK</p>
+                            </div>
 
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Excavator</td>
-                                <td>1 unit</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Crane pancang + leader</td>
-                                <td>1 unit</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Hammer DD 25</td>
-                                <td>1 unit</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Mobil crane</td>
-                                <td>1 unit</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Dump truck</td>
-                                <td>3 unit</td>
-                            </tr>
+                            {{-- INFORMASI LAPORAN --}}
+                            <table class="info-table"
+                                style="border:0.5px solid #777; text-align:center;">
 
-                            <tr class="empty-row">
-                                <td>6</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr class="empty-row">
-                                <td>7</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr class="empty-row">
-                                <td>8</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr class="empty-row">
-                                <td>9</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                            <tr class="empty-row">
-                                <td>10</td>
-                                <td>&nbsp;</td>
-                                <td>&nbsp;</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </td>
+                                <tr>
+                                    <td width="8%" class="info-label" style="font-size:11px;">
+                                        TANGGAL
+                                    </td>
 
-                <!-- TABEL MATERIAL -->
-                <td class="equipment-column">
-                    <table class="detail-table">
-                        <colgroup>
-                            <col width="9%">
-                            <col width="66%">
-                            <col width="25%">
-                        </colgroup>
+                                    <td width="38%" style="font-size:11px;">
+                                        {{ \Carbon\Carbon::parse($lap_harian->tanggal)->locale('id')->translatedFormat('l, d F Y') }}
+                                    </td>
 
-                        <thead>
-                            <tr>
-                                <th colspan="3">MATERIAL</th>
-                            </tr>
-                            <tr>
-                                <th>NO</th>
-                                <th>NAMA</th>
-                                <th>JUMLAH</th>
-                            </tr>
-                        </thead>
+                                    <td width="12%" class="info-label" style="font-size:11px;">
+                                        MANPOWER
+                                    </td>
 
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Tiang pancang 40x40</td>
-                                <td>10 btg</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Besi tulangan D19</td>
-                                <td>50 btg</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Besi tulangan D16</td>
-                                <td>40 btg</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Besi tulangan D13</td>
-                                <td>30 btg</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Besi tulangan D10</td>
-                                <td>30 btg</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>Pasir</td>
-                                <td>5 m³</td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>Koral split</td>
-                                <td>5 m³</td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>Batu sap</td>
-                                <td>3 m³</td>
-                            </tr>
-                            <tr>
-                                <td>9</td>
-                                <td>Semen</td>
-                                <td>50 zak</td>
-                            </tr>
-                            <tr>
-                                <td>10</td>
-                                <td>Kawat bendrat</td>
-                                <td>10 kg</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </td>
-            </tr>
-        </table>
+                                    <td width="17%" style="font-size:11px;">
+                                        {{ $lap_harian->jumlah_man_power }} orang
+                                    </td>
 
-        <!-- KENDALA DAN CATATAN -->
-        <table class="notes-table">
-            <thead>
-                <tr>
-                    <th width="50%">KENDALA / HAMBATAN</th>
-                    <th width="50%">CATATAN MK</th>
-                </tr>
-            </thead>
+                                    <td width="9%" class="info-label" style="font-size:11px;">
+                                        CUACA
+                                    </td>
 
-            <tbody>
-                <tr>
-                    <td>Tidak ada kendala berarti.</td>
-                    <td>
-                        1. Optimalkan mobilisasi material dan peralatan.<br>
-                        2. Validasi titik kontrol sebelum pekerjaan.
+                                    <td width="16%" style="font-size:8px;">
+                                        Pagi: {{ $cuacaOptions[$cuaca->pagi ?? 0] ?? '-' }}<br>
+                                        Siang: {{ $cuacaOptions[$cuaca->siang ?? 0] ?? '-' }}<br>
+                                        Sore: {{ $cuacaOptions[$cuaca->sore ?? 0] ?? '-' }}
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
                     </td>
                 </tr>
+            </thead>
+
+            {{-- KONTEN LAPORAN --}}
+            <tbody>
+
+                {{-- PADDING KONTEN --}}
+                <tr>
+                    <td colspan="2"
+                        style="border:0; padding-left:12px; padding-right:12px; padding-top:8px; padding-bottom:8px;">
+
+                        {{-- URAIAN PEKERJAAN --}}
+                        <table class="work-table"
+                            style="font-size:11px; border:0.5px solid #777; width:100%;">
+
+                            <thead>
+                                <tr>
+                                    <th colspan="2" class="section-title">
+                                        URAIAN PEKERJAAN / RENCANA KERJA
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td colspan="2">
+                                        {!! str_replace('&nbsp;', ' ', $lap_harian->instruksi_catatan ?? '') !!}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </td>
+                </tr>
+
+                {{-- JUDUL ALAT DAN MATERIAL --}}
+                <tr>
+                    <td colspan="2"
+                        style="border:0; padding-left:12px; padding-right:12px; padding-top:0;">
+
+                        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+                            <tr>
+                                <th style="width:50%; font-size:11px;">
+                                    ALAT
+                                </th>
+                                <th style="width:50%; font-size:11px;">
+                                    MATERIAL
+                                </th>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                {{-- HEADER KOLOM ALAT DAN MATERIAL --}}
+                <tr>
+                    <td colspan="2"
+                        style="border:0; padding-left:12px; padding-right:12px;">
+
+                        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+                            <tr>
+                                <td style="width:50%; padding:0 2px 0 0;">
+
+                                    <table class="detail-table"
+                                        style="width:100%; border-collapse:collapse;">
+
+                                        <colgroup>
+                                            <col style="width:6%;">
+                                            <col style="width:64%;">
+                                            <col style="width:30%;">
+                                        </colgroup>
+
+                                        <thead>
+                                            <tr style="font-size:11px;">
+                                                <th>NO</th>
+                                                <th>NAMA</th>
+                                                <th>JUMLAH</th>
+                                            </tr>
+                                        </thead>
+
+                                    </table>
+                                </td>
+
+                                <td style="width:50%; padding:0 0 0 2px;">
+
+                                    <table class="detail-table"
+                                        style="width:100%; border-collapse:collapse;">
+
+                                        <colgroup>
+                                            <col style="width:6%;">
+                                            <col style="width:64%;">
+                                            <col style="width:30%;">
+                                        </colgroup>
+
+                                        <thead>
+                                            <tr style="font-size:11px;">
+                                                <th>NO</th>
+                                                <th>NAMA</th>
+                                                <th>JUMLAH</th>
+                                            </tr>
+                                        </thead>
+
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                {{-- DATA ALAT DAN MATERIAL --}}
+                @for ($i = 0; $i < $totalRows; $i++)
+
+                    @php
+                    $alat=$alat_input[$i] ?? null;
+                    $material=$material_input[$i] ?? null;
+                    @endphp
+
+                    <tr>
+                    <td colspan="2"
+                        style="border:0; padding-left:12px; padding-right:12px;">
+
+                        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+                            <tr>
+
+                                {{-- ALAT --}}
+                                <td style="width:50%; padding:0 2px 0 0; vertical-align:top;">
+
+                                    <table class="detail-table"
+                                        style="width:100%; border-collapse:collapse;">
+
+                                        <colgroup>
+                                            <col style="width:6%;">
+                                            <col style="width:64%;">
+                                            <col style="width:30%;">
+                                        </colgroup>
+
+                                        <tbody>
+                                            <tr style="font-size:11px;">
+
+                                                <td style="border:0.5px solid #777; padding:3px; text-align:center;">
+                                                    {{ $i + 1 }}
+                                                </td>
+
+                                                <td style="border:0.5px solid #777; padding:3px;">
+                                                    {{ $alat ? ($alat->alat->nama ?? '-') : '' }}
+                                                </td>
+
+                                                <td style="border:0.5px solid #777; padding:3px;">
+                                                    @if ($alat)
+                                                    {{ $alat->jumlah }}
+                                                    {{ $alat->unit->nama ?? '' }}
+                                                    @endif
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </td>
+
+                                {{-- MATERIAL --}}
+                                <td style="width:50%; padding:0 0 0 2px; vertical-align:top;">
+
+                                    <table class="detail-table"
+                                        style="width:100%; border-collapse:collapse;">
+
+                                        <colgroup>
+                                            <col style="width:6%;">
+                                            <col style="width:64%;">
+                                            <col style="width:30%;">
+                                        </colgroup>
+
+                                        <tbody>
+                                            <tr style="font-size:11px;">
+
+                                                <td style="border:0.5px solid #777; padding:3px; text-align:center;">
+                                                    {{ $i + 1 }}
+                                                </td>
+
+                                                <td style="border:0.5px solid #777; padding:3px;">
+                                                    {{ $material ? ($material->material->nama ?? '-') : '' }}
+                                                </td>
+
+                                                <td style="border:0.5px solid #777; padding:3px;">
+                                                    @if ($material)
+                                                    {{ $material->jumlah }}
+                                                    {{ $material->unit->nama ?? '' }}
+                                                    @endif
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </td>
+
+                            </tr>
+                        </table>
+
+                    </td>
+                    </tr>
+
+                    @endfor
+
+                    {{-- KENDALA --}}
+                    <tr>
+                        <td colspan="2"
+                            style="border:0; padding-left:12px; padding-right:12px; padding-top:5px;">
+
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="height:10px; background:#e9edf2; text-align:center; border:1px solid #777; font-size:11px;">
+                                            KENDALA / HAMBATAN
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td style="height:5px; padding:1px; border:1px solid #777; vertical-align:top; font-size:11px;">
+                                            {!! str_replace('&nbsp;', ' ', $lap_harian->kendala ?? '') !!}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    {{-- CATATAN PENGAWAS --}}
+                    <tr>
+                        <td colspan="2"
+                            style="border:0; padding-left:12px; padding-right:12px; padding-top:5px;">
+
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="height:10px; background:#e9edf2; text-align:center; border:1px solid #777; font-size:11px;">
+                                            CATATAN PENGAWAS
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td style="height:5px; padding:1px; border:1px solid #777; vertical-align:top; font-size:11px;">
+                                            {!! str_replace('&nbsp;', ' ', $lap_harian->keterangan ?? '') !!}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    {{-- TANDA TANGAN --}}
+                    <tr>
+                        <td colspan="2"
+                            style="border:0; padding-left:12px; padding-right:12px; padding-top:5px;">
+
+                            <div class="page-break-avoid">
+
+                                <table class="signature" style="width:100%;">
+                                    <tr>
+
+                                        <td style="font-size:11px;">
+                                            Diketahui Oleh
+
+                                            <div class="company">
+                                                OWNER PROJECT<br>
+                                                PT. MANDARA PRIMA NUSANTARA
+                                            </div>
+
+                                            <div class="sign-space"></div>
+                                            <div class="sign-space"></div>
+
+                                            <div class="person">ADRIANA NEYSA</div>
+                                            <div class="position">Project Manager</div>
+                                        </td>
+
+                                        <td style="font-size:11px;">
+                                            Disetujui Oleh
+
+                                            <div class="company">
+                                                PENYEDIA JASA<br>
+                                                PT. USAHA RAYA ADIPURATAMA
+                                            </div>
+
+                                            <div class="sign-space"></div>
+                                            <div class="sign-space"></div>
+
+                                            <div class="person">ASPIYAN MACHYUS</div>
+                                            <div class="position">Site Manager</div>
+                                        </td>
+
+                                        <td style="font-size:11px;">
+                                            Dibuat Oleh
+
+                                            <div class="company">
+                                                SUPERVISI<br>
+                                                PT. RPNP DESAIN HIJAU INDONESIA
+                                            </div>
+
+                                            <div class="sign-space"></div>
+                                            <div class="sign-space"></div>
+
+                                            <div class="person">SYAHRIL RAMADHAN, ST.</div>
+                                            <div class="position">Team Leader</div>
+                                        </td>
+
+                                    </tr>
+                                </table>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
             </tbody>
-        </table>
-
-        <!-- TANGGAL TANDA TANGAN -->
-        <div class="location-date">
-            Sanggau, 19 November 2026
-        </div>
-
-        <!-- TANDA TANGAN -->
-        <table class="signature">
-            <tr>
-                <td>
-                    Diketahui Oleh
-                    <div class="company">
-                        OWNER PROJECT<br>
-                        PT. MANDARA PRIMA NUSANTARA
-                    </div>
-                    <div class="sign-space"></div>
-                    <div class="person">ADRIANA NEYSA</div>
-                    <div class="position">Project Manager</div>
-                </td>
-
-                <td>
-                    Disetujui Oleh
-                    <div class="company">
-                        PENYEDIA JASA<br>
-                        PT. USAHA RAYA ADIPURATAMA
-                    </div>
-                    <div class="sign-space"></div>
-                    <div class="person">ANDY DARWIN K.H.</div>
-                    <div class="position">Site Manager Lapangan</div>
-                </td>
-
-                <td>
-                    Dibuat Oleh
-                    <div class="company">
-                        SUPERVISI<br>
-                        PT. RPNP DESAIN HIJAU INDONESIA
-                    </div>
-                    <div class="sign-space"></div>
-                    <div class="person">SYAHRIL RAMADHAN, ST.</div>
-                    <div class="position">Team Leader</div>
-                </td>
-            </tr>
         </table>
 
     </div>
+
+    {{-- HALAMAN DOKUMENTASI --}}
+    @include('pdf.includes.hal2')
 
 </body>
 
