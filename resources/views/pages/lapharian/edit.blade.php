@@ -57,7 +57,46 @@
                                                 value="{{ old('jumlah_man_power', $lap_harian->jumlah_man_power) }}">
                                         </div>
                                     </div>
+                                    <div class="col-md-3">
+                                        <div class="row align-items-end">
+                                            <div class="col-8">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tambah Alat</label>
+                                                    <input type="text" name="nama_alat" id="nama_alat"
+                                                        class="form-control" placeholder="Masukkan nama alat">
+                                                </div>
+                                            </div>
 
+                                            <div class="col-4">
+                                                <div class="mb-3">
+                                                    <button type="button" class="btn btn-primary w-100"
+                                                        onclick="simpanAlat()">
+                                                        <i class="bi bi-floppy-fill"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="row align-items-end">
+                                            <div class="col-8">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Tambah Material</label>
+                                                    <input type="text" name="nama_material" id="nama_material"
+                                                        class="form-control" placeholder="Masukkan nama material">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-4">
+                                                <div class="mb-3">
+                                                    <button type="button" class="btn btn-primary w-100"
+                                                        onclick="simpanMaterial()">
+                                                        <i class="bi bi-floppy-fill"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <hr>
@@ -287,7 +326,7 @@
                                 <div class="row">
                                     <div class="col-lg-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Keterangan</label>
+                                            <label class="form-label">Catatan Pengawas</label>
 
                                             <div id="keta-editor"></div>
 
@@ -329,6 +368,143 @@
         </div>
     </div>
 
+    <script>
+        function simpanAlat() {
+            let namaAlat = $('#nama_alat').val().trim();
+
+            if (!namaAlat) {
+                Swal.fire('Peringatan', 'Nama alat harus diisi!', 'warning');
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('lap-harian.simpan-alat') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    nama_alat: namaAlat
+                },
+
+                success: function(response) {
+
+                    // Data alat baru
+                    let alatBaru = {
+                        id: response.id,
+                        nama: response.nama
+                    };
+
+                    // Tambahkan ke variabel data
+                    AlatWorkData.push(alatBaru);
+
+                    // Update semua dropdown Select2 alat
+                    $('.select2-alat').each(function() {
+
+                        // Cegah opsi duplikat
+                        if ($(this).find(`option[value="${response.id}"]`).length === 0) {
+
+                            let option = new Option(
+                                `${response.nama}`,
+                                response.id,
+                                false,
+                                false
+                            );
+
+                            $(this).append(option).trigger('change');
+                        }
+                    });
+
+                    // Kosongkan input
+                    $('#nama_alat').val('');
+
+                    Swal.fire(
+                        'Berhasil',
+                        response.message,
+                        'success'
+                    );
+                },
+
+                error: function(xhr) {
+                    Swal.fire(
+                        'Gagal',
+                        xhr.responseJSON?.message || 'Gagal menyimpan alat',
+                        'error'
+                    );
+                }
+            });
+        }
+
+        function simpanMaterial() {
+
+            let namaMaterial = $('#nama_material').val().trim();
+
+            // Validasi input
+            if (!namaMaterial) {
+                Swal.fire(
+                    'Peringatan',
+                    'Nama material harus diisi!',
+                    'warning'
+                );
+                return;
+            }
+
+            $.ajax({
+                url: "{{ route('lap-harian.simpan-material') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    nama_material: namaMaterial
+                },
+
+                success: function(response) {
+
+                    // Data material baru
+                    let materialBaru = {
+                        id: response.id,
+                        nama: response.nama
+                    };
+
+                    // Tambahkan ke variabel MaterialWorkData
+                    MaterialWorkData.push(materialBaru);
+
+                    // Update semua dropdown Select2 Material
+                    $('.select-material').each(function() {
+
+                        // Cegah opsi duplikat
+                        if ($(this).find(`option[value="${response.id}"]`).length === 0) {
+
+                            let option = new Option(
+                                `${response.nama}`,
+                                response.id,
+                                false,
+                                false
+                            );
+
+                            $(this).append(option).trigger('change');
+                        }
+                    });
+
+                    // Kosongkan input
+                    $('#nama_material').val('');
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: response.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                },
+
+                error: function(xhr) {
+                    Swal.fire(
+                        'Gagal',
+                        xhr.responseJSON?.message || 'Gagal menyimpan material',
+                        'error'
+                    );
+                }
+            });
+        }
+    </script>
 
     <script>
         // ==========================================
@@ -377,7 +553,24 @@
             return options;
         }
 
+        function updateSelectAlat(newItem) {
 
+            // Masukkan data baru ke array
+            AlatWorkData.push(newItem);
+
+            // Update semua dropdown alat yang sudah ada
+            $('.select2-alat').each(function() {
+
+                let option = new Option(
+                    newItem.nama,
+                    newItem.id,
+                    false,
+                    false
+                );
+
+                $(this).append(option).trigger('change');
+            });
+        }
         // ==========================================
         // INISIALISASI SELECT2
         // ==========================================
@@ -504,12 +697,10 @@
             <div class="col-md-5">
                 <label class="form-label">Material</label>
 
-                <select name="material_id[]"
-                    class="form-select select2-material"
+              <select name="material_id[]"
+                    class="form-select select2-material select-material"
                     required>
-
                     ${createOptions(MaterialWorkData, item.material_id, 'nama')}
-
                 </select>
             </div>
 
@@ -624,9 +815,9 @@
             // SELECT2 CUACA
             // --------------------------------------
             $('#formlapharian .select2-pagi, \
-                                                                                                                               #formlapharian .select2-siang, \
-                                                                                                                               #formlapharian .select2-sore, \
-                                                                                                                               #formlapharian .select2-malam')
+                                                                                                                                                                                                               #formlapharian .select2-siang, \
+                                                                                                                                                                                                               #formlapharian .select2-sore, \
+                                                                                                                                                                                                               #formlapharian .select2-malam')
                 .select2({
                     width: '100%',
                     placeholder: 'Pilih atau cari data...',

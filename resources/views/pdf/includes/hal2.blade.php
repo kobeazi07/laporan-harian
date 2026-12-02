@@ -1,20 +1,19 @@
 @foreach ($fotoPerHalaman as $fotoHalaman)
-    <div class="page documentation-page">
+    <div class="page documentation-page"
+        style="padding-left:12px; padding-right:12px; padding-top:8px; padding-bottom:8px;">
 
         <!-- HEADER PERUSAHAAN -->
         <table class="company-header">
             <tr>
-                <th>
+                <th style="font-size: 11px;">
                     PEMBERI TUGAS
                     <strong>PT. Mandara Prima Nusantara</strong>
                 </th>
-
-                <th>
+                <th style="font-size: 11px;">
                     KONSULTAN PENGAWAS
                     <strong>PT. RPNP Desain Hijau Indonesia</strong>
                 </th>
-
-                <th>
+                <th style="font-size: 11px;">
                     KONTRAKTOR PELAKSANA
                     <strong>PT. Usaha Raya Adipuratama</strong>
                 </th>
@@ -22,26 +21,26 @@
         </table>
 
         <!-- JUDUL -->
-        <div class="title-header">
-            <h2>LAPORAN HARIAN</h2>
-            <p>PEKERJAAN KONSTRUKSI</p>
+        <div class="title-header" style="font-size: 11px;">
+            <h2>PEKERJAAN PENGAWASAN KONSTRUKSI</h2>
+            <p>BANGUNAN JEMBATAN SENGKUANG DAOK</p>
         </div>
 
         <!-- INFORMASI LAPORAN -->
-        <table class="info-table">
+        <table class="info-table" style="border:0.5px solid #777;  text-align:center;">
             <tr>
-                <td width="8%" class="info-label">TANGGAL</td>
-                <td width="38%">
+                <td width="8%" class="info-label" style="font-size: 11px;">TANGGAL</td>
+                <td width="38%" style="font-size: 11px;">
                     {{ \Carbon\Carbon::parse($lap_harian->tanggal)->locale('id')->translatedFormat('l, d F Y') }}
                 </td>
 
-                <td width="12%" class="info-label">MANPOWER</td>
-                <td width="17%">
+                <td width="12%" class="info-label" style="font-size: 11px;">MANPOWER</td>
+                <td width="17%" style="font-size: 11px;">
                     {{ $lap_harian->jumlah_man_power }} orang
                 </td>
 
-                <td width="9%" class="info-label">CUACA</td>
-                <td width="16%">
+                <td width="9%" class="info-label" style="font-size: 11px;">CUACA</td>
+                <td width="16%" style="font-size: 8px;">
                     @php
                         $cuacaOptions = [
                             1 => 'Cerah',
@@ -50,12 +49,13 @@
                         ];
                     @endphp
 
-                    Pagi: {{ $cuacaOptions[$cuaca->pagi ?? 0] ?? '-' }} <br>
-                    Siang: {{ $cuacaOptions[$cuaca->siang ?? 0] ?? '-' }} <br>
+                    Pagi: {{ $cuacaOptions[$cuaca->pagi ?? 0] ?? '-' }}<br>
+                    Siang: {{ $cuacaOptions[$cuaca->siang ?? 0] ?? '-' }}<br>
                     Sore: {{ $cuacaOptions[$cuaca->sore ?? 0] ?? '-' }}
                 </td>
             </tr>
         </table>
+
         <!-- URAIAN PEKERJAAN -->
         {{-- DOKUMENTASI FOTO --}}
         <table class="documentation-table">

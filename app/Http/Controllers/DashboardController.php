@@ -723,7 +723,7 @@ class DashboardController extends Controller
 
         // Minimal 10 baris atau mengikuti data terbanyak
         $totalRows = max(
-            10,
+            6,
             $alat_input->count(),
             $material_input->count()
         );

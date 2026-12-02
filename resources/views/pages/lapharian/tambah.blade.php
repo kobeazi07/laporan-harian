@@ -175,7 +175,7 @@
                                     <div class="row">
                                         <div class="col-lg-6">
                                             <div class="mb-3">
-                                                <label class="form-label">Keterangan</label>
+                                                <label class="form-label">Catatan Pengawas</label>
 
                                                 <div id="keta-editor"></div>
                                                 <input type="hidden" name="keta" id="keta">
@@ -565,6 +565,7 @@
                 options += `
             <option value="${item.id}">
                 ${item.nama}
+                
             </option>
         `;
             });

@@ -1,286 +1,365 @@
- <style>
-     @page {
-         size: A4 portrait;
-         margin: 5mm;
-     }
+<style>
+    /* =========================================
+       PENGATURAN KERTAS
+    ========================================= */
 
-     * {
-         box-sizing: border-box;
-     }
+    @page {
+        size: A4 portrait;
+        margin: 5mm 12mm 5mm 12mm;
+    }
 
-     body {
-         font-family: Arial, sans-serif;
-         font-size: 8px;
-         color: #222;
-         margin: 0;
-         padding: 0;
-     }
+    * {
+        box-sizing: border-box;
+    }
 
-     .page {
-         width: 100%;
-         margin: auto;
-     }
+    html,
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
 
-     table {
-         width: 100%;
-         border-collapse: collapse;
-     }
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 8px;
+        gfu color: #222;
+    }
 
-     th,
-     td {
-         border: 1px solid #777;
-         padding: 3px;
-     }
 
-     /* HEADER PERUSAHAAN */
-     .company-header th {
-         width: 33.33%;
-         height: 36px;
-         text-align: center;
-         vertical-align: middle;
-         background: #f0f0f0;
-         font-size: 8px;
-     }
 
-     .company-header strong {
-         display: block;
-         margin-top: 4px;
-         font-size: 8px;
-     }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
 
-     /* JUDUL */
-     .title-header {
-         margin-top: 3px;
-         text-align: center;
-         border: 1px solid #777;
-         padding: 5px;
-     }
+    th {
+        border: 0.5px solid #777;
+        padding: 3px;
+    }
 
-     .title-header h2 {
-         font-size: 15px;
-         margin: 0 0 2px;
-     }
 
-     .title-header p {
-         margin: 0;
-         font-size: 9px;
-     }
+    /* =========================================
+       HEADER PERUSAHAAN
+    ========================================= */
 
-     /* INFORMASI */
-     .info-table {
-         margin-top: 3px;
-     }
+    .company-header {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
 
-     .info-table td {
-         height: 24px;
-         padding: 3px;
-     }
+    .company-header th {
+        width: 33.33%;
+        height: 36px;
+        text-align: center;
+        vertical-align: middle;
+        background: #f0f0f0;
+        font-size: 8px;
+    }
 
-     .info-label {
-         font-weight: bold;
-         white-space: nowrap;
-     }
+    .company-header strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 8px;
+    }
 
-     /* URAIAN PEKERJAAN */
-     .section-title {
-         background: #e9edf2;
-         text-align: center;
-         font-weight: bold;
-     }
 
-     .work-table {
-         margin-top: 4px;
-     }
+    /* =========================================
+       JUDUL
+    ========================================= */
 
-     .work-table td {
-         height: 15px;
-         padding: 2px 4px;
-         border-top: none;
-         border-bottom: none;
-     }
+    .title-header {
+        margin-top: 3px;
+        text-align: center;
+        border: 1px solid #777;
+        padding: 5px;
+    }
 
-     .work-table tr:last-child td {
-         border-bottom: 1px solid #777;
-     }
+    .title-header h2 {
+        font-size: 15px;
+        margin: 0 0 2px;
+    }
 
-     .work-table .number {
-         width: 25px;
-         font-weight: bold;
-     }
+    .title-header p {
+        margin: 0;
+        font-size: 9px;
+    }
 
-     /* PERALATAN DAN MATERIAL */
-     /* CONTAINER PERALATAN DAN MATERIAL */
 
-     /* PEMBUNGKUS DUA TABEL */
-     .equipment-wrapper {
-         width: 100%;
-         border-collapse: collapse;
-         table-layout: fixed;
-         margin-top: 4px;
-     }
+    /* =========================================
+       INFORMASI LAPORAN
+    ========================================= */
 
-     .equipment-wrapper>tbody>tr>td {
-         width: 50%;
-         vertical-align: top;
-         padding: 0;
-         border: none;
-     }
+    .info-table {
+        margin-top: 3px;
+        table-layout: fixed;
+    }
 
-     .equipment-wrapper>tbody>tr>td:first-child {
-         padding-right: 3px;
-     }
+    .info-table td {
+        height: 24px;
+        padding: 3px;
+    }
 
-     .equipment-wrapper>tbody>tr>td:last-child {
-         padding-left: 3px;
-     }
+    .info-label {
+        font-weight: bold;
+        white-space: nowrap;
+    }
 
-     /* TABEL PERALATAN DAN MATERIAL */
-     .detail-table {
-         width: 100%;
-         border-collapse: collapse;
-         table-layout: fixed;
-         font-size: 8px;
-         margin: 0;
-     }
 
-     /* HEADER DAN DATA */
-     .detail-table th,
-     .detail-table td {
-         border: 1px solid #777;
-         padding: 3px 4px;
-         height: 21px;
-         line-height: 1.2;
-         vertical-align: middle;
-     }
+    /* =========================================
+       URAIAN PEKERJAAN
+    ========================================= */
 
-     /* HEADER */
-     .detail-table th {
-         background-color: #e9edf2;
-         text-align: center;
-         font-weight: bold;
-     }
+    .section-title {
+        background: #e9edf2;
+        text-align: center;
+        font-weight: bold;
+    }
 
-     /* NOMOR */
-     .detail-table td:nth-child(1) {
-         text-align: center;
-         white-space: nowrap;
-     }
+    .work-table {
+        margin-top: 4px;
+        table-layout: fixed;
+    }
 
-     /* NAMA */
-     .detail-table td:nth-child(2) {
-         text-align: left;
-     }
+    .work-table td {
+        min-height: 15px;
+        padding: 2px 4px;
+        border-top: none;
+        border-bottom: none;
+    }
 
-     /* JUMLAH */
-     .detail-table td:nth-child(3) {
-         text-align: center;
-         white-space: nowrap;
-     }
 
-     /* BARIS KOSONG */
-     .detail-table .empty-row td {
-         color: transparent;
-     }
+    .work-table .number {
+        width: 25px;
+        font-weight: bold;
+    }
 
-     /* KENDALA DAN CATATAN */
-     .notes-table {
-         margin-top: 4px;
-     }
 
-     .notes-table th {
-         background: #e9edf2;
-         text-align: center;
-         height: 20px;
-         padding: 2px;
-     }
+    /* =========================================
+       LAYOUT UTAMA
+       KIRI 50% | KANAN 50%
+    ========================================= */
 
-     .notes-table td {
-         height: 48px;
-         padding: 4px;
-         vertical-align: top;
-     }
+    .main-layout {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin-top: 4px;
+        page-break-inside: avoid;
 
-     /* TANGGAL */
-     .location-date {
-         text-align: right;
-         margin-top: 20px;
-         margin-bottom: 20px;
-         margin-right: 5px;
-     }
+    }
 
-     /* TANDA TANGAN */
-     .signature {
-         margin-top: 5px;
-     }
+    .main-layout>tbody>tr>td {
+        padding: 0 !important;
+        vertical-align: top;
+    }
 
-     .signature td {
-         border: none;
-         text-align: center;
-         width: 33.33%;
-         vertical-align: top;
-         padding: 2px;
-     }
 
-     .signature .company {
-         font-weight: bold;
-         margin-top: 3px;
-         min-height: 25px;
-     }
+    /* =========================================
+       SISI KIRI
+       ALAT 25% | MATERIAL 25%
+    ========================================= */
 
-     .signature .sign-space {
-         height: 42px;
-     }
+    .left-layout {
+        width: 50%;
+        padding: 0 !important;
+        vertical-align: top;
 
-     .signature .person {
-         font-weight: bold;
-         text-decoration: underline;
-     }
+    }
 
-     .signature .position {
-         margin-top: 2px;
-     }
+    .left-inner-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 0;
+    }
 
-     @media print {
+    .left-inner-table>tbody>tr>td {
+        width: 50%;
+        padding: 0 !important;
 
-         html,
-         body {
-             width: 100%;
-             margin: 0;
-             padding: 0;
-             -webkit-print-color-adjust: exact;
-             print-color-adjust: exact;
-         }
+        vertical-align: top;
+    }
 
-         .page {
-             page-break-after: avoid;
-             break-after: avoid;
-         }
-     }
+    /* Garis pemisah Alat dan Material */
+    .left-inner-table>tbody>tr>td:first-child {}
 
-     .documentation-page {
-         page-break-before: always;
-     }
+    .left-inner-table>tbody>tr>td:last-child {
+        border-left: 0;
+    }
 
-     .documentation-table {
-         width: 100%;
-         border-collapse: collapse;
-         margin-top: 15px;
-     }
+    .inner-column {
+        width: 50%;
+        padding: 0 !important;
+    }
 
-     .documentation-table tr {
-         page-break-inside: avoid;
-     }
 
-     .documentation-table td {
-         width: 100%;
-         text-align: center;
-         padding: 8px;
-         border: none;
-     }
+    /* =========================================
+       TABEL ALAT DAN MATERIAL
+    ========================================= */
 
-     .documentation-image {
-         width: 100%;
-         height: 430px;
-         object-fit: contain;
-     }
- </style>
+
+
+    /* =========================================
+       SISI KANAN
+       KENDALA ATAS | CATATAN BAWAH
+    ========================================= */
+
+    .right-layout {
+        width: 50%;
+        padding: 0 !important;
+        vertical-align: top;
+        border-left: 0 !important;
+    }
+
+    .right-panel {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 0;
+    }
+
+    .right-panel>tbody>tr>td {
+        width: 100%;
+        padding: 0 !important;
+
+        vertical-align: top;
+    }
+
+    /* =========================================
+       PANEL KENDALA DAN CATATAN
+    ========================================= */
+
+    .panel-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        margin: 0;
+    }
+
+    .panel-table th {
+        background: #e9edf2;
+        text-align: center;
+        font-weight: bold;
+        font-size: 12px;
+        height: 21px;
+        padding: 4px;
+
+    }
+
+    .panel-table td.panel-content {
+        height: 85px;
+        padding: 8px;
+        font-size: 12px;
+        vertical-align: top;
+
+        line-height: 1.4;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    /* Garis pemisah Kendala dan Catatan */
+    .right-panel>tbody>tr:first-child>td {}
+
+
+    /* =========================================
+       TANGGAL
+    ========================================= */
+
+    .location-date {
+        text-align: right;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        margin-right: 5px;
+    }
+
+
+    /* =========================================
+       TANDA TANGAN
+    ========================================= */
+
+    .signature {
+        width: 100%;
+        margin-top: 25px;
+        border-collapse: collapse;
+        table-layout: fixed;
+        page-break-inside: avoid;
+    }
+
+    .signature td {
+        border: none;
+        text-align: center;
+        width: 33.33%;
+        vertical-align: top;
+        padding: 2px;
+    }
+
+    .signature .company {
+        font-weight: bold;
+        margin-top: 3px;
+        min-height: 25px;
+    }
+
+    .signature .sign-space {
+        height: 42px;
+    }
+
+    .signature .person {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+
+    .signature .position {
+        margin-top: 2px;
+    }
+
+
+    /* =========================================
+       HALAMAN DOKUMENTASI
+    ========================================= */
+
+    .documentation-page {
+        page-break-before: always;
+        break-before: page;
+    }
+
+    .documentation-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    .documentation-table tr {
+        page-break-inside: avoid;
+    }
+
+    .documentation-table td {
+        width: 100%;
+        text-align: center;
+        padding: 8px;
+        border: none;
+    }
+
+    .documentation-image {
+        width: 100%;
+        height: 430px;
+        object-fit: contain;
+    }
+
+
+    /* =========================================
+       PRINT
+    ========================================= */
+
+    @media print {
+
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    }
+</style>
