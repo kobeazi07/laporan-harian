@@ -2,6 +2,13 @@
 
 
 @section('konten')
+    <style>
+        @media (max-width: 767.98px) {
+            .mobile-mb-3 {
+                margin-bottom: 1rem !important;
+            }
+        }
+    </style>
     <div class="row form-input">
         <div class="col-12">
             <div class="body-wrapper-inner">
@@ -103,18 +110,18 @@
 
                                 {{-- ALAT --}}
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 mb-5">
 
                                         <div class="row">
                                             <div class="col-md-7 col-12">
                                                 <h5 class="fw-bold">Alat yang digunakan</h5>
                                             </div>
 
-                                            <div class="col-md-5 col-12">
+                                            {{-- <div class="col-md-5 col-12">
                                                 <button type="button" class="btn btn-primary float-end" onclick="addak()">
                                                     Tambah +
                                                 </button>
-                                            </div>
+                                            </div> --}}
                                         </div>
 
                                         <div class="row mt-3">
@@ -170,7 +177,13 @@
 
                                             </div>
                                         </div>
-
+                                        <div class="row">
+                                            <div class="col-md-6"></div>
+                                            <div class="col-md-6 col-12">
+                                                <button type="button" class="btn btn-primary float-end"
+                                                    onclick="addak()">Tambah +</button>
+                                            </div>
+                                        </div>
                                     </div>
 
                                     {{-- MATERIAL --}}
@@ -181,11 +194,11 @@
                                                 <h5 class="fw-bold">Material yang digunakan</h5>
                                             </div>
 
-                                            <div class="col-md-5 col-12">
+                                            {{-- <div class="col-md-5 col-12">
                                                 <button type="button" class="btn btn-primary float-end" onclick="addmk()">
                                                     Tambah +
                                                 </button>
-                                            </div>
+                                            </div> --}}
                                         </div>
 
                                         <div class="row mt-3">
@@ -242,7 +255,13 @@
 
                                             </div>
                                         </div>
-
+                                        <div class="row">
+                                            <div class="col-lg-6"></div>
+                                            <div class="col-lg-6 col-12 ">
+                                                <button type="button" class="btn btn-primary float-end"
+                                                    onclick="addmk()">Tambah +</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -624,7 +643,7 @@
                 </select>
             </div>
 
-            <div class="col-md-2">
+            <div class="col-md-2 mobile-mb-3 " style="margin-bottom: 0;">
                 <label class="form-label">Jumlah</label>
 
                 <input type="number"
@@ -639,7 +658,7 @@
                 <button type="button"
                     class="btn btn-danger w-100"
                     onclick="removeAK(${id})">
-                    Hapus
+                   <i class="bi bi-trash-fill"></i>
                 </button>
             </div>
 
@@ -716,7 +735,7 @@
                 </select>
             </div>
 
-            <div class="col-md-2">
+            <div class="col-md-2 mobile-mb-3 " style="margin-bottom: 0;">
                 <label class="form-label">Jumlah</label>
 
                 <input type="number"
@@ -731,7 +750,7 @@
                 <button type="button"
                     class="btn btn-danger w-100"
                     onclick="removeMK(${id})">
-                    Hapus
+                    <i class="bi bi-trash-fill"></i> 
                 </button>
             </div>
 
@@ -815,9 +834,9 @@
             // SELECT2 CUACA
             // --------------------------------------
             $('#formlapharian .select2-pagi, \
-                                                                                                                                                                                                               #formlapharian .select2-siang, \
-                                                                                                                                                                                                               #formlapharian .select2-sore, \
-                                                                                                                                                                                                               #formlapharian .select2-malam')
+                                                                                                                                                                                                                                                                                                           #formlapharian .select2-siang, \
+                                                                                                                                                                                                                                                                                                           #formlapharian .select2-sore, \
+                                                                                                                                                                                                                                                                                                           #formlapharian .select2-malam')
                 .select2({
                     width: '100%',
                     placeholder: 'Pilih atau cari data...',

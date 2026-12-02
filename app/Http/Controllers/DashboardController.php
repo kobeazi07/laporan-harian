@@ -782,9 +782,9 @@ class DashboardController extends Controller
             'jumlah_material.*' => 'required|numeric|min:1',
 
             // CUACA
-            'cuaca_pagi' => 'required|in:1,2,3',
-            'cuaca_siang' => 'required|in:1,2,3',
-            'cuaca_sore' => 'required|in:1,2,3',
+            // 'cuaca_pagi' => 'required|in:1,2,3',
+            // 'cuaca_siang' => 'required|in:1,2,3',
+            // 'cuaca_sore' => 'required|in:1,2,3',
 
 
             // QUILL

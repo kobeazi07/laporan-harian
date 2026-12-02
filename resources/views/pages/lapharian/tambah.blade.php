@@ -1,6 +1,14 @@
 @extends('layouts.index')
 
 @section('konten')
+    <style>
+        @media (max-width: 767.98px) {
+            .mobile-mb-3 {
+                margin-bottom: 1rem !important;
+            }
+        }
+    </style>
+
     <div class="row form-input">
         <div class="body-wrapper-inner">
             <div class="">
@@ -84,33 +92,42 @@
                                     </div>
                                     <div class="row">
 
-                                        <div class="col-md-5">
-                                            <div class="row">
+                                        <div class="col-md-6 mb-5">
+                                            <div class="row ">
                                                 <div class="col-md-7 col-12">
                                                     <h5 class="fw-bold">Alat yang digunakan</h5>
                                                 </div>
-                                                <div class="col-md-5 col-12">
-                                                    <button type="button" class="btn btn-primary float-end"
-                                                        onclick="addak()">Tambah +</button>
-                                                </div>
+
                                             </div>
                                             <div class="row mt-3">
                                                 <div id ="akerja-container"></div>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-md-6"></div>
+                                                <div class="col-md-6 col-12">
+                                                    <button type="button" class="btn btn-primary float-end"
+                                                        onclick="addak()">Tambah +</button>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="col-md-5">
+                                        <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-7 col-12">
                                                     <h5 class="fw-bold">Material yang digunakan</h5>
                                                 </div>
-                                                <div class="col-md-5 col-12">
-                                                    <button type="button" class="btn btn-primary float-end"
-                                                        onclick="addmk()">Tambah +</button>
-                                                </div>
+
                                             </div>
                                             <div class="row mt-3">
                                                 <div id ="mkerja-container"></div>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-lg-6"></div>
+                                                <div class="col-lg-6 col-12 ">
+                                                    <button type="button" class="btn btn-primary float-end"
+                                                        onclick="addmk()">Tambah +</button>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                     <hr class="mt-3 mb-3">
@@ -125,8 +142,8 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label for="" class="form-label">Pagi</label>
-                                                <select id="cuaca_pagi" name="cuaca_pagi" class="form-select select2-pagi"
-                                                    required>
+                                                <select id="cuaca_pagi" name="cuaca_pagi"
+                                                    class="form-select select2-pagi" required>
                                                     <option value=""></option>
                                                     <option value="1">Cerah</option>
                                                     <option value="2">Hujan</option>
@@ -505,7 +522,7 @@
                 </div>
 
                 <!-- Kolom 2: Jumlah -->
-                <div style="flex: 1;">
+                <div style="flex: 1;margin-bottom:10px;">
                     <label class="form-label">Jumlah</label>
                     <input type="number"
                         name="jumlah_tenaga_kerja[]"
@@ -582,11 +599,11 @@
             });
 
             const html = `
-        <div class="d-flex align-items-end gap-2 mb-3 w-100"
+        <div class="row mb-3 align-items-end"
             id="ak-${uniqueId}">
 
             <!-- Kolom Alat -->
-            <div style="flex: 2; min-width: 0;">
+            <div class="col-md-5">
                 <label class="form-label">Alat</label>
                 <select name="alat_id[]"
                     class="form-select select2-type select-alat"
@@ -596,7 +613,7 @@
             </div>
 
             <!-- Kolom Unit -->
-            <div style="flex: 1; min-width: 0;">
+            <div class="col-md-3">
                 <label class="form-label">Unit</label>
                 <select name="unit_id_alat[]"
                     class="form-select select2-type"
@@ -606,7 +623,7 @@
             </div>
 
             <!-- Kolom Jumlah -->
-            <div style="flex: 1; min-width: 0;">
+            <div class="col-md-2 mobile-mb-3 " style="margin-bottom: 0;">
                 <label class="form-label">Jumlah</label>
                 <input type="number"
                     name="jumlah_alat[]"
@@ -617,9 +634,9 @@
             </div>
 
             <!-- Tombol Hapus -->
-            <div class="flex-shrink-0">
+            <div class="col-md-2">
                 <button type="button"
-                    class="btn btn-danger"
+                    class="btn btn-danger w-100"
                     onclick="removeAK('${uniqueId}')"
                     title="Hapus Alat">
                     <i class="bi bi-trash-fill"></i>
@@ -681,11 +698,11 @@
             });
 
             const html = `
-        <div class="d-flex align-items-end gap-2 mb-3 w-100"
+        <div class="row mb-3 align-items-end"
             id="mk-${uniqueId}">
 
             <!-- Kolom Material -->
-            <div style="flex: 2; min-width: 0;">
+            <div class="col-md-5">
                 <label class="form-label">Material</label>
                 <select name="material_id[]"
                     class="form-select select2-type select-material"
@@ -695,7 +712,7 @@
             </div>
 
             <!-- Kolom Unit -->
-            <div style="flex: 1; min-width: 0;">
+            <div class="col-md-3">
                 <label class="form-label">Unit</label>
                 <select name="unit_id_material[]"
                     class="form-select select2-type"
@@ -705,7 +722,7 @@
             </div>
 
             <!-- Kolom Jumlah -->
-            <div style="flex: 1; min-width: 0;">
+            <div class="col-md-2 mobile-mb-3 " style="margin-bottom: 0;">
                 <label class="form-label">Jumlah</label>
                 <input type="number"
                     name="jumlah_material[]"
@@ -716,9 +733,9 @@
             </div>
 
             <!-- Tombol Hapus -->
-            <div class="flex-shrink-0">
+            <div class="col-md-2">
                 <button type="button"
-                    class="btn btn-danger"
+                    class="btn btn-danger w-100"
                     onclick="removeMK('${uniqueId}')"
                     title="Hapus Material">
                     <i class="bi bi-trash-fill"></i>
@@ -757,12 +774,11 @@
             const uniqueId = Date.now();
 
             const html = `
-            <div class="d-flex align-items-end gap-2 mb-3 w-100" id="kt-${uniqueId}">
+            <div class="row mb-3 align-items-end" id="kt-${uniqueId}">
 
                 <!-- Kolom Alat -->
-                <div style="flex: 2; min-width: 0;">
-                    
-                        <textarea name="remarko[]"
+                <div class="col-md-10">
+                    <textarea name="remarko[]"
                         class="form-control"
                         rows="3"
                         placeholder="Masukkan keterangan ..."
