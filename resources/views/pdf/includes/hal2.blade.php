@@ -5,20 +5,36 @@
         <!-- HEADER PERUSAHAAN -->
         <table class="company-header">
             <tr>
-                <th style="font-size: 11px;">
+                <th style="font-size:11px;">
                     PEMBERI TUGAS
-                    <strong>PT. Mandara Prima Nusantara</strong>
+                    <br style="margin-bottom: 12px;">
+
+                    <img src="{{ public_path('assets/images/logos/mpn2.png') }}"
+                        style="width:150px; height:auto; margin-top:3px;" alt="Logo Pemberi Tugas">
+                    {{-- <strong>PT. Mandara Prima Nusantara</strong> --}}
                 </th>
-                <th style="font-size: 11px;">
+
+                <th style="font-size:11px;">
                     KONSULTAN PENGAWAS
-                    <strong>PT. RPNP Desain Hijau Indonesia</strong>
+                    <br style="">
+                    {{-- <img src="{{ public_path('assets/images/logos/rpnp2.png') }}"
+                                            style="width:150px; height:auto; display:block; margin:auto;"
+                                            alt="Logo Pemberi Tugas"> --}}
+                    <img src="{{ public_path('assets/images/logos/rpnpfix.jpeg') }}"
+                        style="width:150px; height:auto; margin-top:3px;   " alt="Logo Pemberi Tugas">
+                    {{-- <strong>PT. RPNP Desain Hijau Indonesia</strong> --}}
                 </th>
-                <th style="font-size: 11px;">
+
+                <th style="font-size:11px;">
                     KONTRAKTOR PELAKSANA
-                    <strong>PT. Usaha Raya Adipuratama</strong>
+
+                    <img src="{{ public_path('assets/images/logos/ura.jpeg') }}"
+                        style="width:150px; height:auto; display:block; margin-top:3px;" alt="Logo Pemberi Tugas">
+                    {{-- <strong>PT. Usaha Raya Adipuratama</strong> --}}
                 </th>
             </tr>
         </table>
+
 
         <!-- JUDUL -->
         <div class="title-header" style="font-size: 11px;">

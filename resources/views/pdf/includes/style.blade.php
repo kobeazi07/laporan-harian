@@ -109,6 +109,7 @@
     }
 
 
+
     /* =========================================
        HEADER PERUSAHAAN
     ========================================= */
@@ -119,12 +120,13 @@
         table-layout: fixed;
     }
 
+
     .company-header th {
         width: 33.33%;
         height: 36px;
         text-align: center;
         vertical-align: middle;
-        background: #f0f0f0;
+        background: #ffffff;
         font-size: 8px;
     }
 
