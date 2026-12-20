@@ -746,11 +746,13 @@ class DashboardController extends Controller
 
     // compress
 
+
     public function cetak_pdf($id)
     {
         set_time_limit(300);
         ini_set('memory_limit', '512M');
 
+        // 1. Ambil data laporan
         $lap_harian = LapHarian::findOrFail($id);
 
         $alat_input = AlatInput::with(['alat', 'unit'])
@@ -769,41 +771,49 @@ class DashboardController extends Controller
             $material_input->count()
         );
 
+        // 2. Ambil dokumentasi
         $dokumentasi = Dokumentasi::where('lap_harian_id', $id)->get();
 
-        // Kompres seluruh foto dokumentasi sebelum generate PDF
+        // 3. Kompres foto dan deteksi orientasi
         $dokumentasi = $dokumentasi->map(function ($foto) {
 
             $path = public_path($foto->foto);
 
-            // Jika file tidak ditemukan, lewati
             if (!file_exists($path)) {
                 $foto->foto_pdf = null;
                 return $foto;
             }
 
-            // Baca gambar
+            // Baca gambar satu kali
             $imageData = file_get_contents($path);
-            $image = imagecreatefromstring($imageData);
+            $image = @imagecreatefromstring($imageData);
 
             if (!$image) {
                 $foto->foto_pdf = null;
                 return $foto;
             }
 
+            // Deteksi orientasi gambar asli
             $width = imagesx($image);
             $height = imagesy($image);
 
-            // Maksimal lebar gambar 1600 pixel
+            $foto->orientasi = ($height > $width)
+                ? 'portrait'
+                : 'landscape';
+
+            // Resize maksimal 1600 pixel
             $maxWidth = 1600;
 
             if ($width > $maxWidth) {
+
                 $newWidth = $maxWidth;
                 $newHeight = (int) (($height / $width) * $newWidth);
 
-                $resized = imagecreatetruecolor($newWidth, $newHeight);
+                $resized = imagecreatetruecolor(
+                    $newWidth,
+                    $newHeight
+                );
 
-                // Background putih untuk transparansi PNG
                 $white = imagecolorallocate($resized, 255, 255, 255);
                 imagefill($resized, 0, 0, $white);
 
@@ -824,41 +834,80 @@ class DashboardController extends Controller
                 $image = $resized;
             }
 
-            // Kompres menjadi JPEG kualitas 75
+            // Kompres JPEG kualitas 75
             ob_start();
             imagejpeg($image, null, 75);
             $compressedImage = ob_get_clean();
 
             imagedestroy($image);
 
-            // Konversi menjadi Data URI untuk Dompdf
             $foto->foto_pdf = 'data:image/jpeg;base64,' .
                 base64_encode($compressedImage);
 
             return $foto;
         });
 
-        // Dua foto per halaman
-        $fotoPerHalaman = $dokumentasi->chunk(2);
+        // 4. Pisahkan foto berdasarkan orientasi
+        $fotoLandscape = $dokumentasi
+            ->filter(
+                fn($foto) =>
+                $foto->foto_pdf &&
+                    $foto->orientasi === 'landscape'
+            )
+            ->values();
 
+        $fotoPortrait = $dokumentasi
+            ->filter(
+                fn($foto) =>
+                $foto->foto_pdf &&
+                    $foto->orientasi === 'portrait'
+            )
+            ->values();
+
+        // 5. Kelompokkan foto landscape: 2 foto per halaman
+        $fotoPerHalaman = $fotoLandscape->chunk(2);
+
+        // 6. Logo perusahaan
+        $logoPemberiTugas = 'data:image/png;base64,' .
+            base64_encode(file_get_contents(
+                public_path('assets/images/logos/mpn2.png')
+            ));
+
+        $logoKonsultan = 'data:image/jpeg;base64,' .
+            base64_encode(file_get_contents(
+                public_path('assets/images/logos/rpnpfix.jpeg')
+            ));
+
+        $logoKontraktor = 'data:image/jpeg;base64,' .
+            base64_encode(file_get_contents(
+                public_path('assets/images/logos/ura.jpeg')
+            ));
+
+        // 7. Generate PDF
         $pdf = Pdf::loadView('pdf.laporan-harian-statis', compact(
             'lap_harian',
             'alat_input',
             'material_input',
             'cuaca',
             'totalRows',
-            'fotoPerHalaman'
+            'fotoPerHalaman',
+            'fotoPortrait',
+            'logoPemberiTugas',
+            'logoKonsultan',
+            'logoKontraktor'
         ))
             ->setPaper('a4', 'landscape')
             ->setOptions([
                 'isHtml5ParserEnabled' => true,
-                'isRemoteEnabled' => false,
+                'isRemoteEnabled' => true,
+                'chroot' => public_path(),
                 'defaultFont' => 'Arial',
                 'dpi' => 96,
             ]);
 
         return $pdf->stream('laporan-harian.pdf');
     }
+
 
     // public function cetak_pdf($id)
     // {
