@@ -744,10 +744,10 @@ class DashboardController extends Controller
     //     return $pdf->stream('laporan-harian.pdf');
     // }
 
+    // compress
 
     public function cetak_pdf($id)
     {
-        // Menaikkan batas waktu dan memori PHP
         set_time_limit(300);
         ini_set('memory_limit', '512M');
 
@@ -763,20 +763,84 @@ class DashboardController extends Controller
 
         $cuaca = Cuaca::where('lap_harian_id', $id)->first();
 
-        // Minimal 6 baris atau mengikuti data terbanyak
         $totalRows = max(
             6,
             $alat_input->count(),
             $material_input->count()
         );
 
-        $dokumentasi = Dokumentasi::where('lap_harian_id', $id)
-            ->get();
+        $dokumentasi = Dokumentasi::where('lap_harian_id', $id)->get();
 
-        // Membagi dokumentasi menjadi 2 foto per halaman
+        // Kompres seluruh foto dokumentasi sebelum generate PDF
+        $dokumentasi = $dokumentasi->map(function ($foto) {
+
+            $path = public_path($foto->foto);
+
+            // Jika file tidak ditemukan, lewati
+            if (!file_exists($path)) {
+                $foto->foto_pdf = null;
+                return $foto;
+            }
+
+            // Baca gambar
+            $imageData = file_get_contents($path);
+            $image = imagecreatefromstring($imageData);
+
+            if (!$image) {
+                $foto->foto_pdf = null;
+                return $foto;
+            }
+
+            $width = imagesx($image);
+            $height = imagesy($image);
+
+            // Maksimal lebar gambar 1600 pixel
+            $maxWidth = 1600;
+
+            if ($width > $maxWidth) {
+                $newWidth = $maxWidth;
+                $newHeight = (int) (($height / $width) * $newWidth);
+
+                $resized = imagecreatetruecolor($newWidth, $newHeight);
+
+                // Background putih untuk transparansi PNG
+                $white = imagecolorallocate($resized, 255, 255, 255);
+                imagefill($resized, 0, 0, $white);
+
+                imagecopyresampled(
+                    $resized,
+                    $image,
+                    0,
+                    0,
+                    0,
+                    0,
+                    $newWidth,
+                    $newHeight,
+                    $width,
+                    $height
+                );
+
+                imagedestroy($image);
+                $image = $resized;
+            }
+
+            // Kompres menjadi JPEG kualitas 75
+            ob_start();
+            imagejpeg($image, null, 75);
+            $compressedImage = ob_get_clean();
+
+            imagedestroy($image);
+
+            // Konversi menjadi Data URI untuk Dompdf
+            $foto->foto_pdf = 'data:image/jpeg;base64,' .
+                base64_encode($compressedImage);
+
+            return $foto;
+        });
+
+        // Dua foto per halaman
         $fotoPerHalaman = $dokumentasi->chunk(2);
 
-        // Konfigurasi Dompdf
         $pdf = Pdf::loadView('pdf.laporan-harian-statis', compact(
             'lap_harian',
             'alat_input',
@@ -795,6 +859,104 @@ class DashboardController extends Controller
 
         return $pdf->stream('laporan-harian.pdf');
     }
+
+    // public function cetak_pdf($id)
+    // {
+    //     set_time_limit(300);
+    //     ini_set('memory_limit', '512M');
+
+    //     $lap_harian = LapHarian::findOrFail($id);
+
+    //     $alat_input = AlatInput::with(['alat', 'unit'])
+    //         ->where('lap_harian_id', $id)
+    //         ->get();
+
+    //     $material_input = MaterialInput::with(['material', 'unit'])
+    //         ->where('lap_harian_id', $id)
+    //         ->get();
+
+    //     $cuaca = Cuaca::where('lap_harian_id', $id)->first();
+
+    //     $totalRows = max(
+    //         6,
+    //         $alat_input->count(),
+    //         $material_input->count()
+    //     );
+
+    //     $dokumentasi = Dokumentasi::where('lap_harian_id', $id)->get();
+
+    //     $fotoPerHalaman = $dokumentasi->chunk(2);
+
+    //     $pdf = Pdf::loadView('pdf.laporan-harian-statis', compact(
+    //         'lap_harian',
+    //         'alat_input',
+    //         'material_input',
+    //         'cuaca',
+    //         'totalRows',
+    //         'fotoPerHalaman'
+    //     ))
+    //         ->setPaper('a4', 'landscape')
+    //         ->setOptions([
+    //             'isHtml5ParserEnabled' => true,
+    //             'isRemoteEnabled' => false,
+    //             'defaultFont' => 'Arial',
+    //             'dpi' => 96,
+    //         ]);
+
+    //     return $pdf->stream('laporan-harian.pdf');
+    // }
+
+
+    // public function cetak_pdf($id)
+    // {
+    //     // Menaikkan batas waktu dan memori PHP
+    //     set_time_limit(300);
+    //     ini_set('memory_limit', '512M');
+
+    //     $lap_harian = LapHarian::findOrFail($id);
+
+    //     $alat_input = AlatInput::with(['alat', 'unit'])
+    //         ->where('lap_harian_id', $id)
+    //         ->get();
+
+    //     $material_input = MaterialInput::with(['material', 'unit'])
+    //         ->where('lap_harian_id', $id)
+    //         ->get();
+
+    //     $cuaca = Cuaca::where('lap_harian_id', $id)->first();
+
+    //     // Minimal 6 baris atau mengikuti data terbanyak
+    //     $totalRows = max(
+    //         6,
+    //         $alat_input->count(),
+    //         $material_input->count()
+    //     );
+
+    //     $dokumentasi = Dokumentasi::where('lap_harian_id', $id)
+    //         ->get();
+
+    //     // Membagi dokumentasi menjadi 2 foto per halaman
+    //     $fotoPerHalaman = $dokumentasi->chunk(2);
+
+    //     // Konfigurasi Dompdf
+    //     $pdf = Pdf::loadView('pdf.laporan-harian-statis', compact(
+    //         'lap_harian',
+    //         'alat_input',
+    //         'material_input',
+    //         'cuaca',
+    //         'totalRows',
+    //         'fotoPerHalaman'
+    //     ))
+    //         ->setPaper('a4', 'landscape')
+    //         ->setOptions([
+    //             'isHtml5ParserEnabled' => true,
+    //             'isRemoteEnabled' => false,
+    //             'defaultFont' => 'Arial',
+    //             'dpi' => 96,
+    //         ]);
+
+    //     return $pdf->stream('laporan-harian.pdf');
+    // }
 
 
     public function actfoto($id)

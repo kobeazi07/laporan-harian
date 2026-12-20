@@ -81,8 +81,10 @@
             @foreach ($fotoHalaman as $foto)
                 <tr>
                     <td>
-                        <img src="{{ public_path($foto->foto) }}" class="documentation-image"
-                            style="width: 90%; max-width: 100%; height: auto; margin-bottom: 4px;">
+                        @if ($foto->foto_pdf)
+                            <img src="{{ $foto->foto_pdf }}" class="documentation-image"
+                                style="width: 90%; max-width: 100%; height: auto; margin-bottom: 4px;">
+                        @endif
                     </td>
                 </tr>
             @endforeach
