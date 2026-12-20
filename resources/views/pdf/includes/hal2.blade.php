@@ -94,7 +94,7 @@
                         <img src="{{ $foto->foto_pdf }}"
                             style="
                         width:100%;
-                        height:295px;
+                        height:auto;
                         object-fit:contain;
                     ">
                     </td>
